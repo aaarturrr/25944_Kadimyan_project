@@ -8,7 +8,10 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 option(MUSIC_WARNINGS_AS_ERRORS "Treat compiler warnings as errors" OFF)
 
 add_library(music_lib STATIC
-    src/util.cpp)
+    src/util.cpp
+    src/playable.cpp
+    src/artist.cpp
+    src/track.cpp)
 target_include_directories(music_lib PUBLIC src)
 
 if(MSVC)
