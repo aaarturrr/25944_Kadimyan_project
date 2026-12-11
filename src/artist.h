@@ -4,6 +4,7 @@
 
 namespace music {
 
+// Исполнитель
 class Artist {
 public:
     Artist(int id, std::string name);
@@ -12,6 +13,7 @@ public:
     const std::string& name() const { return name_; }
 
 private:
+    // Поля
     int id_;
     std::string name_;
 };

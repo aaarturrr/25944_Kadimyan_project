@@ -7,12 +7,14 @@ namespace music::util {
 
 namespace {
 
+// Число в две цифры: 5 -> 05
 std::string TwoDigits(int value) {
     return (value < 10 ? "0" : "") + std::to_string(value);
 }
 
 }
 
+// Секунды в вид 3:25 или 1:02:05
 std::string FormatDuration(int seconds) {
     if (seconds < 0) {
         seconds = 0;
@@ -26,6 +28,7 @@ std::string FormatDuration(int seconds) {
     return std::to_string(minutes) + ":" + TwoDigits(secs);
 }
 
+// Убираем пробелы по краям
 std::string Trim(const std::string& text) {
     const char* whitespace = " \t\r\n";
     std::size_t begin = text.find_first_not_of(whitespace);
@@ -36,6 +39,7 @@ std::string Trim(const std::string& text) {
     return text.substr(begin, end - begin + 1);
 }
 
+// В нижний регистр (только латиница)
 std::string ToLower(const std::string& text) {
     std::string result = text;
     for (char& c : result) {
@@ -47,10 +51,12 @@ std::string ToLower(const std::string& text) {
     return result;
 }
 
+// Поиск подстроки без учёта регистра
 bool ContainsIgnoreCase(const std::string& text, const std::string& part) {
     return ToLower(text).find(ToLower(part)) != std::string::npos;
 }
 
+// Пробуем перевести строку в число
 bool TryParseInt(const std::string& text, int& value) {
     std::string trimmed = Trim(text);
     if (trimmed.empty()) {
@@ -69,6 +75,7 @@ bool TryParseInt(const std::string& text, int& value) {
     }
 }
 
+// Прячем спецсимволы перед записью в файл
 std::string Escape(const std::string& text) {
     std::string result;
     for (char c : text) {
@@ -83,6 +90,7 @@ std::string Escape(const std::string& text) {
     return result;
 }
 
+// Возвращаем спецсимволы обратно
 std::string Unescape(const std::string& text) {
     std::string result;
     for (std::size_t i = 0; i < text.size(); ++i) {
@@ -102,6 +110,7 @@ std::string Unescape(const std::string& text) {
     return result;
 }
 
+// Делим строку по разделителю
 std::vector<std::string> Split(const std::string& text, char separator) {
     std::vector<std::string> parts(1);
     for (std::size_t i = 0; i < text.size(); ++i) {

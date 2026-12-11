@@ -7,6 +7,7 @@
 
 namespace music {
 
+// Создаём трек и проверяем данные
 Track::Track(int id, std::string title, std::shared_ptr<const Artist> artist, std::string genre,
              int duration_sec)
     : Playable(id, std::move(title)),
@@ -24,11 +25,13 @@ Track::Track(int id, std::string title, std::shared_ptr<const Artist> artist, st
     }
 }
 
+// Строка для вывода
 std::string Track::Describe() const {
     return title() + " - " + artist_->name() + " [" + util::FormatDuration(duration_sec_) + "] (" +
            genre_ + ")";
 }
 
+// Ищем по названию, исполнителю и жанру
 bool Track::Matches(const std::string& query) const {
     return Playable::Matches(query) || util::ContainsIgnoreCase(artist_->name(), query) ||
            util::ContainsIgnoreCase(genre_, query);
