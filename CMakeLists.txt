@@ -15,7 +15,8 @@ add_library(music_lib STATIC
     src/artist.cpp
     src/track.cpp
     src/album.cpp
-    src/playlist.cpp)
+    src/playlist.cpp
+    src/catalog.cpp)
 target_include_directories(music_lib PUBLIC src)
 
 # Предупреждения компилятора
