@@ -7,6 +7,7 @@
 #include "catalog.h"
 #include "demo.h"
 #include "errors.h"
+#include "sqlite_storage.h"
 #include "storage.h"
 #include "util.h"
 
@@ -283,6 +284,55 @@ TEST(Storage_MissingAndCorruptFiles) {
     }
     CHECK_THROWS(LoadCatalog(path));
     std::remove(path.c_str());
+}
+
+// Тесты базы данных
+TEST(Sqlite_RoundTrip) {
+    Catalog c;
+    FillDemoData(c);
+    int a = c.AddArtist("Кино")->id();
+    c.AddTrack("Группа крови", a, "рок", 287);
+    const std::string path = "test_catalog.db";
+    std::remove(path.c_str());
+    SqliteStorage storage(path);
+    storage.Save(c);
+    Catalog loaded = storage.Load();
+    std::remove(path.c_str());
+
+    CHECK(loaded.GetStats().tracks == c.GetStats().tracks);
+    CHECK(loaded.GetArtist(a)->name() == "Кино");
+    CHECK(loaded.GetPlaylist(1)->tracks().at(0)->id() == 3);
+    CHECK(loaded.GetAlbum(2)->TotalDurationSec() == 544);
+    CHECK(loaded.AddTrack("new", a, "g", 5)->id() == 7);
+}
+
+TEST(Sqlite_SaveTwiceReplacesData) {
+    const std::string path = "test_catalog2.db";
+    std::remove(path.c_str());
+    SqliteStorage storage(path);
+    Catalog c;
+    FillDemoData(c);
+    storage.Save(c);
+    c.RemoveTrack(1);
+    storage.Save(c);
+    Catalog loaded = storage.Load();
+    std::remove(path.c_str());
+    CHECK(loaded.tracks().size() == 4);
+    CHECK(loaded.GetAlbum(1)->TrackCount() == 0);
+}
+
+TEST(Storage_WorksThroughInterface) {
+    // Один и тот же код работает с любым хранилищем
+    FileStorage file("test_iface.txt");
+    SqliteStorage db("test_iface.db");
+    for (IStorage* storage : {static_cast<IStorage*>(&file), static_cast<IStorage*>(&db)}) {
+        Catalog c;
+        FillDemoData(c);
+        storage->Save(c);
+        CHECK(storage->Load().GetStats().albums == 2);
+    }
+    std::remove("test_iface.txt");
+    std::remove("test_iface.db");
 }
 
 // Запуск всех тестов
