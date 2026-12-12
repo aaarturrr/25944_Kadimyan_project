@@ -37,3 +37,9 @@ endif()
 # Программа с меню
 add_executable(music_catalog src/main.cpp)
 target_link_libraries(music_catalog PRIVATE music_lib)
+
+# Тесты
+enable_testing()
+add_executable(music_tests tests/test_main.cpp)
+target_link_libraries(music_tests PRIVATE music_lib)
+add_test(NAME music_tests COMMAND music_tests)
