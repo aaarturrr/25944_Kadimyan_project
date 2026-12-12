@@ -33,3 +33,7 @@ else()
         target_compile_options(music_lib PUBLIC -Werror)
     endif()
 endif()
+
+# Программа с меню
+add_executable(music_catalog src/main.cpp)
+target_link_libraries(music_catalog PRIVATE music_lib)
