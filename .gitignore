@@ -2,3 +2,4 @@ build/
 catalog.txt
 catalog.db
 *.tmp
+aqtinstall.log
